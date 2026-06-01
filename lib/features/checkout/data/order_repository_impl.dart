@@ -66,9 +66,13 @@ class OrderRepositoryImpl implements OrderRepository {
       final snapshot = await _firestore
           .collection('orders')
           .where('userId', isEqualTo: userId)
-          .orderBy('createdAt', descending: true)
           .get();
-      return Right(snapshot.docs.map(OrderModel.fromFirestore).toList());
+      
+      final orders = snapshot.docs.map(OrderModel.fromFirestore).toList();
+      // Sort in-memory descending by createdAt to bypass Firestore composite index requirement
+      orders.sort((a, b) => b.createdAt.compareTo(a.createdAt));
+      
+      return Right(orders);
     } catch (e) {
       return Left(ServerFailure(message: e.toString()));
     }

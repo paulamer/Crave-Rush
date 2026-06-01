@@ -5,6 +5,7 @@ import '../../../core/constants/app_strings.dart';
 import '../../../core/theme/text_styles.dart';
 import '../../../core/widgets/shimmer_widgets.dart';
 import '../../../core/widgets/state_widgets.dart';
+import '../../../seed_data.dart';
 import 'banner_carousel.dart';
 import 'category_list.dart';
 import 'restaurant_card.dart';
@@ -90,6 +91,33 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       actions: [
         IconButton(
+          icon: const Icon(Icons.photo_library_outlined, color: AppColors.primary),
+          tooltip: 'Seed / Refresh Photos',
+          onPressed: () async {
+            final scaffoldMessenger = ScaffoldMessenger.of(context);
+            final provider = context.read<RestaurantProvider>();
+            scaffoldMessenger.showSnackBar(
+              const SnackBar(content: Text('Populating Firestore database with beautiful Unsplash photos...')),
+            );
+            try {
+              final seed = SeedData();
+              await seed.seedAll();
+              if (mounted) {
+                scaffoldMessenger.showSnackBar(
+                  const SnackBar(content: Text('Firestore database successfully seeded with photos!')),
+                );
+                provider.loadRestaurants();
+              }
+            } catch (e) {
+              if (mounted) {
+                scaffoldMessenger.showSnackBar(
+                  SnackBar(content: Text('Error seeding: $e')),
+                );
+              }
+            }
+          },
+        ),
+        IconButton(
           icon: const Icon(Icons.notifications_outlined),
           onPressed: () {},
         ),
@@ -103,7 +131,13 @@ class _HomeScreenState extends State<HomeScreen> {
     return ListView(
       children: [
         const SizedBox(height: 16),
-        BannerCarousel(bannerUrls: List.generate(3, (i) => '')),
+        const BannerCarousel(
+          bannerUrls: [
+            'https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=800',
+            'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=800',
+            'https://images.unsplash.com/photo-1551024601-bec78aea704b?q=80&w=800',
+          ],
+        ),
         const SizedBox(height: 16),
         CategoryList(
           categories: _categories,
@@ -118,7 +152,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           const SizedBox(height: 12),
           SizedBox(
-            height: 220,
+            height: 290,
             child: ListView.builder(
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -127,7 +161,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 final r = topRated[index];
                 return SizedBox(
                   width: 240,
-                  child: RestaurantCard(restaurant: r),
+                  child: RestaurantCard(
+                    restaurant: r,
+                    margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  ),
                 );
               },
             ),
@@ -150,10 +187,57 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
         const SizedBox(height: 12),
         if (provider.restaurants.isEmpty)
-          const EmptyStateWidget(
-            icon: Icons.restaurant_outlined,
-            title: 'No restaurants found',
-            subtitle: 'Try a different category.',
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
+            child: Column(
+              children: [
+                const EmptyStateWidget(
+                  icon: Icons.restaurant_outlined,
+                  title: 'No restaurants found',
+                  subtitle: 'Your database is empty. Populate it to see delicious food!',
+                ),
+                const SizedBox(height: 24),
+                ElevatedButton(
+                  onPressed: () async {
+                    final scaffoldMessenger = ScaffoldMessenger.of(context);
+                    final provider = context.read<RestaurantProvider>();
+                    scaffoldMessenger.showSnackBar(
+                      const SnackBar(content: Text('Seeding Firebase with sample food and restaurants...')),
+                    );
+                    try {
+                      final seed = SeedData();
+                      await seed.seedAll();
+                      if (mounted) {
+                        scaffoldMessenger.showSnackBar(
+                          const SnackBar(content: Text('Database seeded successfully!')),
+                        );
+                        provider.loadRestaurants();
+                      }
+                    } catch (e) {
+                      if (mounted) {
+                        scaffoldMessenger.showSnackBar(
+                          SnackBar(content: Text('Error seeding: $e')),
+                        );
+                      }
+                    }
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.primary,
+                    minimumSize: const Size(200, 50),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  child: const Text(
+                    'Seed Sample Data',
+                    style: TextStyle(
+                      color: AppColors.textOnPrimary,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ],
+            ),
           )
         else
           ListView.builder(

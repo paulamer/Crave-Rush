@@ -20,7 +20,7 @@ class SeedData {
         deliveryFee: 5.0,
         minimumOrder: 30.0,
         isOpen: true,
-        tags: ['Burgers', 'American', 'Fast Food'],
+        tags: ['Burgers', 'American', 'Fast Food', 'Drinks', 'Desserts'],
         categories: [
           {'id': 'cat1', 'name': 'Burgers', 'sortOrder': 0},
           {'id': 'cat2', 'name': 'Sides', 'sortOrder': 1},
@@ -55,7 +55,7 @@ class SeedData {
         deliveryFee: 8.0,
         minimumOrder: 60.0,
         isOpen: true,
-        tags: ['Sushi', 'Japanese', 'Healthy'],
+        tags: ['Sushi', 'Japanese', 'Healthy', 'Desserts'],
         categories: [
           {'id': 'cat1', 'name': 'Rolls', 'sortOrder': 0},
           {'id': 'cat2', 'name': 'Nigiri', 'sortOrder': 1},
@@ -88,7 +88,7 @@ class SeedData {
         deliveryFee: 0.0,
         minimumOrder: 40.0,
         isOpen: true,
-        tags: ['Pizza', 'Italian', 'Free Delivery'],
+        tags: ['Pizza', 'Italian', 'Free Delivery', 'Drinks'],
         categories: [
           {'id': 'cat1', 'name': 'Pizzas', 'sortOrder': 0},
           {'id': 'cat2', 'name': 'Pasta', 'sortOrder': 1},
@@ -125,7 +125,7 @@ class SeedData {
         deliveryFee: 6.0,
         minimumOrder: 50.0,
         isOpen: true,
-        tags: ['Thai', 'Asian', 'Healthy'],
+        tags: ['Thai', 'Asian', 'Healthy', 'Desserts'],
         categories: [
           {'id': 'cat1', 'name': 'Curries', 'sortOrder': 0},
           {'id': 'cat2', 'name': 'Noodles', 'sortOrder': 1},
@@ -155,7 +155,7 @@ class SeedData {
         deliveryFee: 3.0,
         minimumOrder: 25.0,
         isOpen: true,
-        tags: ['Shawarma', 'Arabic', 'Fast Food'],
+        tags: ['Shawarma', 'Arabic', 'Fast Food', 'Drinks'],
         categories: [
           {'id': 'cat1', 'name': 'Wraps', 'sortOrder': 0},
           {'id': 'cat2', 'name': 'Plates', 'sortOrder': 1},
@@ -184,7 +184,7 @@ class SeedData {
         deliveryFee: 4.0,
         minimumOrder: 35.0,
         isOpen: false,
-        tags: ['Chicken', 'Wings', 'American'],
+        tags: ['Chicken', 'Wings', 'American', 'Drinks'],
         categories: [
           {'id': 'cat1', 'name': 'Wings', 'sortOrder': 0},
           {'id': 'cat2', 'name': 'Tenders', 'sortOrder': 1},
@@ -224,11 +224,46 @@ class SeedData {
     String logoUrl = '',
     String bannerUrl = '',
   }) async {
+    String finalLogoUrl = logoUrl;
+    String finalBannerUrl = bannerUrl;
+
+    if (finalLogoUrl.isEmpty || finalBannerUrl.isEmpty) {
+      switch (cuisineType.toLowerCase()) {
+        case 'burgers':
+          finalLogoUrl = 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=300';
+          finalBannerUrl = 'https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=800';
+          break;
+        case 'sushi':
+          finalLogoUrl = 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?q=80&w=300';
+          finalBannerUrl = 'https://images.unsplash.com/photo-1611143669185-af224c5e3252?q=80&w=800';
+          break;
+        case 'pizza':
+          finalLogoUrl = 'https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=300';
+          finalBannerUrl = 'https://images.unsplash.com/photo-1628840042765-356cda07504e?q=80&w=800';
+          break;
+        case 'thai':
+          finalLogoUrl = 'https://images.unsplash.com/photo-1559314809-0d155014e29e?q=80&w=300';
+          finalBannerUrl = 'https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?q=80&w=800';
+          break;
+        case 'sandwiches':
+          finalLogoUrl = 'https://images.unsplash.com/photo-1642821373181-696a545d3e41?q=80&w=300';
+          finalBannerUrl = 'https://images.unsplash.com/photo-1509722747041-616f39b57569?q=80&w=800';
+          break;
+        case 'chicken':
+          finalLogoUrl = 'https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?q=80&w=300';
+          finalBannerUrl = 'https://images.unsplash.com/photo-1608039829572-78524f79c4c7?q=80&w=800';
+          break;
+        default:
+          finalLogoUrl = 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=300';
+          finalBannerUrl = 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=800';
+      }
+    }
+
     final ref = _firestore.collection('restaurants').doc(id);
     await ref.set({
       'name': name,
-      'logoUrl': logoUrl,
-      'bannerUrl': bannerUrl,
+      'logoUrl': finalLogoUrl,
+      'bannerUrl': finalBannerUrl,
       'cuisineType': cuisineType,
       'rating': rating,
       'reviewCount': reviewCount,
@@ -246,8 +281,43 @@ class SeedData {
       });
     }
 
+    // Delete existing menu items to prevent duplicates when re-seeding
+    final existingItems = await ref.collection('menuItems').get();
+    for (final doc in existingItems.docs) {
+      await doc.reference.delete();
+    }
+
     for (final item in menuItems) {
-      await ref.collection('menuItems').add(item);
+      final itemName = (item['name'] as String).toLowerCase();
+      String itemImg = item['imageUrl'] as String? ?? '';
+      if (itemImg.isEmpty) {
+        if (itemName.contains('burger')) {
+          itemImg = 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=500';
+        } else if (itemName.contains('fries') || itemName.contains('onion')) {
+          itemImg = 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?q=80&w=500';
+        } else if (itemName.contains('roll') || itemName.contains('sushi')) {
+          itemImg = 'https://images.unsplash.com/photo-1611143669185-af224c5e3252?q=80&w=500';
+        } else if (itemName.contains('nigiri')) {
+          itemImg = 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?q=80&w=500';
+        } else if (itemName.contains('pizza') || itemName.contains('margherita')) {
+          itemImg = 'https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=500';
+        } else if (itemName.contains('curry') || itemName.contains('thai')) {
+          itemImg = 'https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?q=80&w=500';
+        } else if (itemName.contains('wrap') || itemName.contains('shawarma')) {
+          itemImg = 'https://images.unsplash.com/photo-1642821373181-696a545d3e41?q=80&w=500';
+        } else if (itemName.contains('wings') || itemName.contains('chicken') || itemName.contains('tenders')) {
+          itemImg = 'https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?q=80&w=500';
+        } else if (itemName.contains('drink') || itemName.contains('shake') || itemName.contains('miso') || itemName.contains('soup')) {
+          itemImg = 'https://images.unsplash.com/photo-1579888944880-d98341148733?q=80&w=500';
+        } else {
+          itemImg = 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=500';
+        }
+      }
+      
+      final updatedItem = Map<String, dynamic>.from(item);
+      updatedItem['imageUrl'] = itemImg;
+
+      await ref.collection('menuItems').add(updatedItem);
     }
   }
 

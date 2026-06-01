@@ -10,15 +10,20 @@ import '../../restaurant/domain/restaurant_model.dart';
 
 class RestaurantCard extends StatelessWidget {
   final RestaurantModel restaurant;
+  final EdgeInsetsGeometry? margin;
 
-  const RestaurantCard({super.key, required this.restaurant});
+  const RestaurantCard({
+    super.key,
+    required this.restaurant,
+    this.margin,
+  });
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () => context.push(AppRoutes.restaurant, extra: restaurant),
       child: Container(
-        margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        margin: margin ?? const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         decoration: BoxDecoration(
           color: AppColors.cardColor,
           borderRadius: BorderRadius.circular(16),
@@ -94,20 +99,21 @@ class RestaurantCard extends StatelessWidget {
             style: AppTextStyles.bodySmall,
           ),
           const SizedBox(height: 10),
-          Row(
+          Wrap(
+            spacing: 12,
+            runSpacing: 6,
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               _buildInfoChip(
                 Icons.star_rounded,
                 AppColors.warning,
                 AppFormatters.rating(restaurant.rating),
               ),
-              const SizedBox(width: 14),
               _buildInfoChip(
                 Icons.access_time_rounded,
                 AppColors.primary,
                 '${restaurant.deliveryTimeMin} min',
               ),
-              const SizedBox(width: 14),
               _buildInfoChip(
                 Icons.delivery_dining_rounded,
                 AppColors.textSecondary,
