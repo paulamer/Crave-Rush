@@ -74,8 +74,9 @@ class MenuItemModel extends Equatable {
 
   bool get hasOptions => options.isNotEmpty;
 
-  factory MenuItemModel.fromFirestore(DocumentSnapshot doc, {String? restaurantId}) {
-    final data = doc.data() as Map<String, dynamic>;
+  factory MenuItemModel.fromFirestore(DocumentSnapshot doc,
+      {String? restaurantId}) {
+    final data = doc.data() as Map<String, dynamic>? ?? {};
     return MenuItemModel(
       id: doc.id,
       name: data['name'] as String? ?? '',

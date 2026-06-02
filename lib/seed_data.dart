@@ -25,6 +25,7 @@ class SeedData {
           {'id': 'cat1', 'name': 'Burgers', 'sortOrder': 0},
           {'id': 'cat2', 'name': 'Sides', 'sortOrder': 1},
           {'id': 'cat3', 'name': 'Drinks', 'sortOrder': 2},
+          {'id': 'cat4', 'name': 'Desserts', 'sortOrder': 3},
         ],
         menuItems: [
           _item('Classic Smash Burger', 'Double smash patty, American cheese, pickles, special sauce', 42.0, 'cat1', true, []),
@@ -43,6 +44,11 @@ class SeedData {
           _item('Truffle Fries', 'Crispy fries tossed in truffle oil and parmesan', 22.0, 'cat2', true, []),
           _item('Onion Rings', 'Beer-battered onion rings with ranch dip', 18.0, 'cat2', true, []),
           _item('Chocolate Milkshake', 'Thick creamy chocolate shake', 25.0, 'cat3', true, []),
+          _item('Coca-Cola', 'Chilled 330ml can of Coca-Cola', 10.0, 'cat3', true, []),
+          _item('Sprite', 'Chilled 330ml can of Sprite', 10.0, 'cat3', true, []),
+          _item('Fresh Orange Juice', '100% freshly squeezed orange juice', 18.0, 'cat3', true, []),
+          _item('New York Cheesecake', 'Creamy rich cheesecake with strawberry compote', 28.0, 'cat4', true, []),
+          _item('Warm Chocolate Brownie', 'Warm fudge brownie topped with chocolate drizzle', 26.0, 'cat4', true, []),
         ],
       ),
       _seedRestaurant(
@@ -55,12 +61,13 @@ class SeedData {
         deliveryFee: 8.0,
         minimumOrder: 60.0,
         isOpen: true,
-        tags: ['Sushi', 'Japanese', 'Healthy', 'Desserts'],
+        tags: ['Sushi', 'Japanese', 'Healthy', 'Drinks', 'Desserts'],
         categories: [
           {'id': 'cat1', 'name': 'Rolls', 'sortOrder': 0},
           {'id': 'cat2', 'name': 'Nigiri', 'sortOrder': 1},
           {'id': 'cat3', 'name': 'Starters', 'sortOrder': 2},
           {'id': 'cat4', 'name': 'Desserts', 'sortOrder': 3},
+          {'id': 'cat5', 'name': 'Drinks', 'sortOrder': 4},
         ],
         menuItems: [
           _item('Dragon Roll', 'Shrimp tempura, avocado, eel sauce', 68.0, 'cat1', true, [
@@ -76,6 +83,9 @@ class SeedData {
           _item('Edamame', 'Salted steamed edamame', 18.0, 'cat3', true, []),
           _item('Miso Soup', 'Traditional Japanese miso with tofu and wakame', 15.0, 'cat3', true, []),
           _item('Mochi Ice Cream', 'Assorted mochi: strawberry, matcha, mango', 28.0, 'cat4', true, []),
+          _item('Matcha Crepes', 'Japanese style crepes filled with sweet matcha cream', 30.0, 'cat4', true, []),
+          _item('Japanese Green Tea', 'Hot authentic brewed Japanese green tea', 12.0, 'cat5', true, []),
+          _item('Iced Lychee Tea', 'Refreshing iced tea infused with sweet lychee syrup', 18.0, 'cat5', true, []),
         ],
       ),
       _seedRestaurant(
@@ -88,12 +98,13 @@ class SeedData {
         deliveryFee: 0.0,
         minimumOrder: 40.0,
         isOpen: true,
-        tags: ['Pizza', 'Italian', 'Free Delivery', 'Drinks'],
+        tags: ['Pizza', 'Italian', 'Free Delivery', 'Drinks', 'Desserts'],
         categories: [
           {'id': 'cat1', 'name': 'Pizzas', 'sortOrder': 0},
           {'id': 'cat2', 'name': 'Pasta', 'sortOrder': 1},
           {'id': 'cat3', 'name': 'Sides', 'sortOrder': 2},
           {'id': 'cat4', 'name': 'Drinks', 'sortOrder': 3},
+          {'id': 'cat5', 'name': 'Desserts', 'sortOrder': 4},
         ],
         menuItems: [
           _item('Margherita', 'San Marzano tomatoes, fresh mozzarella, basil', 48.0, 'cat1', true, [
@@ -113,6 +124,11 @@ class SeedData {
           _item('Truffle Mushroom', 'Truffle oil, wild mushrooms, fontina, arugula', 65.0, 'cat1', true, []),
           _item('Spaghetti Bolognese', 'Slow-cooked beef ragu, parmesan', 52.0, 'cat2', true, []),
           _item('Garlic Bread', 'Stone-baked bread with garlic butter', 18.0, 'cat3', true, []),
+          _item('Coca-Cola', 'Chilled 330ml can of Coca-Cola', 10.0, 'cat4', true, []),
+          _item('Italian Soda', 'Traditional carbonated soda with black cherry flavor', 15.0, 'cat4', true, []),
+          _item('San Pellegrino', 'Chilled sparkling natural mineral water 500ml', 18.0, 'cat4', true, []),
+          _item('Tiramisu', 'Layered Italian dessert with coffee-dipped ladyfingers and mascarpone', 32.0, 'cat5', true, []),
+          _item('Panna Cotta', 'Silky vanilla cream custard topped with berry coulis', 28.0, 'cat5', true, []),
         ],
       ),
       _seedRestaurant(
@@ -125,11 +141,13 @@ class SeedData {
         deliveryFee: 6.0,
         minimumOrder: 50.0,
         isOpen: true,
-        tags: ['Thai', 'Asian', 'Healthy', 'Desserts'],
+        tags: ['Thai', 'Asian', 'Healthy', 'Drinks', 'Desserts'],
         categories: [
           {'id': 'cat1', 'name': 'Curries', 'sortOrder': 0},
           {'id': 'cat2', 'name': 'Noodles', 'sortOrder': 1},
           {'id': 'cat3', 'name': 'Rice Dishes', 'sortOrder': 2},
+          {'id': 'cat4', 'name': 'Desserts', 'sortOrder': 3},
+          {'id': 'cat5', 'name': 'Drinks', 'sortOrder': 4},
         ],
         menuItems: [
           _item('Green Curry', 'Coconut milk, green chili, chicken or tofu, jasmine rice', 52.0, 'cat1', true, [
@@ -142,7 +160,10 @@ class SeedData {
           _item('Massaman Curry', 'Rich coconut curry, potatoes, peanuts, beef', 58.0, 'cat1', true, []),
           _item('Pad Thai', 'Rice noodles, egg, beansprouts, peanuts, tamarind', 48.0, 'cat2', true, []),
           _item('Tom Yum Noodle Soup', 'Spicy lemongrass broth, shrimp, mushrooms', 52.0, 'cat2', true, []),
-          _item('Mango Sticky Rice', 'Sweet glutinous rice, fresh mango, coconut cream', 30.0, 'cat3', true, []),
+          _item('Mango Sticky Rice', 'Sweet glutinous rice, fresh mango, coconut cream', 30.0, 'cat4', true, []),
+          _item('Coconut Ice Cream', 'Authentic house-made Thai coconut ice cream', 24.0, 'cat4', true, []),
+          _item('Thai Iced Tea', 'Sweet creamy iced black tea brewed with spices', 16.0, 'cat5', true, []),
+          _item('Fresh Coconut Water', 'Refreshing chilled raw young coconut water', 20.0, 'cat5', true, []),
         ],
       ),
       _seedRestaurant(
@@ -155,11 +176,13 @@ class SeedData {
         deliveryFee: 3.0,
         minimumOrder: 25.0,
         isOpen: true,
-        tags: ['Shawarma', 'Arabic', 'Fast Food', 'Drinks'],
+        tags: ['Shawarma', 'Arabic', 'Fast Food', 'Drinks', 'Desserts'],
         categories: [
           {'id': 'cat1', 'name': 'Wraps', 'sortOrder': 0},
           {'id': 'cat2', 'name': 'Plates', 'sortOrder': 1},
           {'id': 'cat3', 'name': 'Sides', 'sortOrder': 2},
+          {'id': 'cat4', 'name': 'Drinks', 'sortOrder': 3},
+          {'id': 'cat5', 'name': 'Desserts', 'sortOrder': 4},
         ],
         menuItems: [
           _item('Chicken Shawarma Wrap', 'Juicy chicken, garlic sauce, pickles, fries', 28.0, 'cat1', true, [
@@ -172,6 +195,11 @@ class SeedData {
           _item('Chicken Plate', 'Shawarma chicken, rice, salad, sauces', 45.0, 'cat2', true, []),
           _item('Hummus', 'Creamy hummus with olive oil and paprika', 18.0, 'cat3', true, []),
           _item('Fattoush Salad', 'Fresh vegetables, sumac, crispy bread', 22.0, 'cat3', true, []),
+          _item('Ayran', 'Chilled authentic salty yogurt beverage', 12.0, 'cat4', true, []),
+          _item('Mint Lemonade', 'Freshly blended lemon juice with fresh mint leaves', 15.0, 'cat4', true, []),
+          _item('Soft Drinks', 'Chilled can of soda', 10.0, 'cat4', true, []),
+          _item('Baklava (3pcs)', 'Sweet flaky pastry filled with chopped nuts and honey', 24.0, 'cat5', true, []),
+          _item('Kunafa', 'Warm cheese pastry soaked in sweet sugar syrup', 35.0, 'cat5', true, []),
         ],
       ),
       _seedRestaurant(
@@ -183,12 +211,14 @@ class SeedData {
         deliveryTime: 22,
         deliveryFee: 4.0,
         minimumOrder: 35.0,
-        isOpen: false,
-        tags: ['Chicken', 'Wings', 'American', 'Drinks'],
+        isOpen: true,
+        tags: ['Chicken', 'Wings', 'American', 'Drinks', 'Desserts'],
         categories: [
           {'id': 'cat1', 'name': 'Wings', 'sortOrder': 0},
           {'id': 'cat2', 'name': 'Tenders', 'sortOrder': 1},
           {'id': 'cat3', 'name': 'Sides', 'sortOrder': 2},
+          {'id': 'cat4', 'name': 'Drinks', 'sortOrder': 3},
+          {'id': 'cat5', 'name': 'Desserts', 'sortOrder': 4},
         ],
         menuItems: [
           _item('Classic Wings (8pcs)', 'Choose your flavor: BBQ, Buffalo, Honey Garlic', 48.0, 'cat1', true, [
@@ -203,6 +233,11 @@ class SeedData {
           _item('Crispy Tenders (5pcs)', 'Hand-breaded chicken tenders', 42.0, 'cat2', true, []),
           _item('Waffle Fries', 'Crispy waffle-cut fries with ranch', 20.0, 'cat3', true, []),
           _item('Mac & Cheese', 'Creamy cheddar mac and cheese', 22.0, 'cat3', true, []),
+          _item('Iced Sweet Tea', 'Chilled southern style sweet iced tea', 12.0, 'cat4', true, []),
+          _item('Fresh Lemonade', 'House-made freshly squeezed sweet lemonade', 12.0, 'cat4', true, []),
+          _item('Coca-Cola', 'Chilled 330ml can of Coca-Cola', 10.0, 'cat4', true, []),
+          _item('Apple Pie', 'Warm double-crust apple pie slice', 26.0, 'cat5', true, []),
+          _item('Giant Chocolate Chip Cookie', 'Freshly baked warm giant chewy cookie', 18.0, 'cat5', true, []),
         ],
       ),
     ]);
@@ -274,6 +309,12 @@ class SeedData {
       'tags': tags,
     });
 
+    // Delete existing categories first to prevent orphaned categories
+    final existingCategories = await ref.collection('categories').get();
+    for (final doc in existingCategories.docs) {
+      await doc.reference.delete();
+    }
+
     for (final cat in categories) {
       await ref.collection('categories').doc(cat['id'] as String).set({
         'name': cat['name'],
@@ -301,14 +342,16 @@ class SeedData {
           itemImg = 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?q=80&w=500';
         } else if (itemName.contains('pizza') || itemName.contains('margherita')) {
           itemImg = 'https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=500';
-        } else if (itemName.contains('curry') || itemName.contains('thai')) {
+        } else if (itemName.contains('curry') || itemName.contains('thai') || itemName.contains('mango sticky')) {
           itemImg = 'https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?q=80&w=500';
         } else if (itemName.contains('wrap') || itemName.contains('shawarma')) {
           itemImg = 'https://images.unsplash.com/photo-1642821373181-696a545d3e41?q=80&w=500';
         } else if (itemName.contains('wings') || itemName.contains('chicken') || itemName.contains('tenders')) {
           itemImg = 'https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?q=80&w=500';
-        } else if (itemName.contains('drink') || itemName.contains('shake') || itemName.contains('miso') || itemName.contains('soup')) {
+        } else if (itemName.contains('drink') || itemName.contains('shake') || itemName.contains('miso') || itemName.contains('soup') || itemName.contains('coca') || itemName.contains('sprite') || itemName.contains('tea') || itemName.contains('juice') || itemName.contains('lemonade') || itemName.contains('ayran')) {
           itemImg = 'https://images.unsplash.com/photo-1579888944880-d98341148733?q=80&w=500';
+        } else if (itemName.contains('cake') || itemName.contains('brownie') || itemName.contains('mochi') || itemName.contains('crepe') || itemName.contains('tiramisu') || itemName.contains('cotta') || itemName.contains('baklava') || itemName.contains('kunafa') || itemName.contains('cookie') || itemName.contains('pie') || itemName.contains('dessert')) {
+          itemImg = 'https://images.unsplash.com/photo-1551024601-bec78aea704b?q=80&w=500';
         } else {
           itemImg = 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=500';
         }
@@ -346,4 +389,3 @@ class SeedData {
   Map<String, dynamic> _choice(String name, double extraPrice) =>
       {'name': name, 'extraPrice': extraPrice};
 }
-

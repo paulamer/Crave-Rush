@@ -21,11 +21,20 @@ class AuthProvider extends ChangeNotifier {
   bool get isAuthenticated => _status == AuthStatus.authenticated && _user != null;
 
   void _listenToAuthState() {
-    _repository.authStateChanges.listen((user) {
-      _user = user;
-      _status = user != null ? AuthStatus.authenticated : AuthStatus.unauthenticated;
-      notifyListeners();
-    });
+    _repository.authStateChanges.listen(
+      (user) {
+        _user = user;
+        _status =
+            user != null ? AuthStatus.authenticated : AuthStatus.unauthenticated;
+        notifyListeners();
+      },
+      onError: (e) {
+        _user = null;
+        _status = AuthStatus.unauthenticated;
+        _errorMessage = e.toString();
+        notifyListeners();
+      },
+    );
   }
 
   Future<bool> signIn({required String email, required String password}) async {

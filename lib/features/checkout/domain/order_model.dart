@@ -113,7 +113,30 @@ class OrderModel extends Equatable {
   int get itemCount => items.fold(0, (total, item) => total + item.quantity);
 
   factory OrderModel.fromFirestore(DocumentSnapshot doc) {
-    final data = doc.data() as Map<String, dynamic>;
+    final data = doc.data() as Map<String, dynamic>? ?? {};
+    if (data.isEmpty) {
+      return OrderModel(
+        id: doc.id,
+        userId: '',
+        restaurantId: '',
+        restaurantName: 'Unknown Restaurant',
+        items: const [],
+        totalPrice: 0.0,
+        deliveryFee: 0.0,
+        deliveryAddress: const AddressModel(
+          id: '',
+          label: '',
+          street: '',
+          city: '',
+          lat: 0,
+          lng: 0,
+        ),
+        paymentMethod: 'cash',
+        status: OrderStatus.placed,
+        createdAt: DateTime.now(),
+        updatedAt: DateTime.now(),
+      );
+    }
     return OrderModel(
       id: doc.id,
       userId: data['userId'] as String? ?? '',

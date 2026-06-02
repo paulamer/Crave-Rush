@@ -21,7 +21,16 @@ class UserModel extends Equatable {
   });
 
   factory UserModel.fromFirestore(DocumentSnapshot doc) {
-    final data = doc.data() as Map<String, dynamic>;
+    final data = doc.data() as Map<String, dynamic>? ?? {};
+    if (data.isEmpty) {
+      return UserModel(
+        uid: doc.id,
+        name: 'Guest',
+        email: '',
+        phone: '',
+        createdAt: DateTime.now(),
+      );
+    }
     return UserModel(
       uid: data['uid'] as String? ?? doc.id,
       name: data['name'] as String? ?? '',

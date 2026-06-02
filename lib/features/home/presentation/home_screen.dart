@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import '../../../core/constants/app_colors.dart';
+import '../../../core/constants/app_routes.dart';
 import '../../../core/constants/app_strings.dart';
 import '../../../core/theme/text_styles.dart';
+import '../../../core/utils/formatters.dart';
+import '../../../core/widgets/cached_image_widget.dart';
 import '../../../core/widgets/shimmer_widgets.dart';
 import '../../../core/widgets/state_widgets.dart';
 import '../../../seed_data.dart';
@@ -164,6 +168,75 @@ class _HomeScreenState extends State<HomeScreen> {
                   child: RestaurantCard(
                     restaurant: r,
                     margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  ),
+                );
+              },
+            ),
+          ),
+          const SizedBox(height: 24),
+        ],
+        if (provider.categoryItems.isNotEmpty) ...[
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Text('${provider.selectedCategory} for You',
+                style: AppTextStyles.headlineMedium),
+          ),
+          const SizedBox(height: 12),
+          SizedBox(
+            height: 110,
+            child: ListView.builder(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              itemCount: provider.categoryItems.length,
+              itemBuilder: (context, index) {
+                final item = provider.categoryItems[index];
+                return GestureDetector(
+                  onTap: () {
+                    if (item.restaurantId != null) {
+                      context.push(AppRoutes.restaurant,
+                          extra: item.restaurantId);
+                    }
+                  },
+                  child: Container(
+                    width: 280,
+                    margin: const EdgeInsets.only(right: 12),
+                    padding: const EdgeInsets.all(10),
+                    decoration: BoxDecoration(
+                      color: AppColors.cardColor,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Row(
+                      children: [
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(8),
+                          child: CachedImageWidget(
+                            imageUrl: item.imageUrl,
+                            width: 80,
+                            height: 80,
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(
+                                item.name,
+                                style: AppTextStyles.titleMedium,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                AppFormatters.currency(item.price),
+                                style: AppTextStyles.priceStyle,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 );
               },

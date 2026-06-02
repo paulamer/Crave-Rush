@@ -15,6 +15,7 @@ class RestaurantProvider extends ChangeNotifier {
   List<MenuCategoryModel> _menuCategories = [];
   List<MenuItemModel> _menuItems = [];
   String _selectedCategory = 'All';
+  List<MenuItemModel> _categoryItems = [];
   String? _errorMessage;
 
   RestaurantProvider({required RestaurantRepository repository})
@@ -23,6 +24,7 @@ class RestaurantProvider extends ChangeNotifier {
   RestaurantLoadStatus get status => _status;
   List<RestaurantModel> get restaurants => _filteredRestaurants;
   List<RestaurantModel> get allRestaurants => _restaurants;
+  List<MenuItemModel> get categoryItems => _categoryItems;
   List<RestaurantModel> get topRated =>
       [..._restaurants]..sort((a, b) => b.rating.compareTo(a.rating));
   RestaurantModel? get selectedRestaurant => _selectedRestaurant;
@@ -61,8 +63,10 @@ class RestaurantProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  void filterByCategory(String category) {
+  Future<void> filterByCategory(String category) async {
     _selectedCategory = category;
+    _categoryItems = [];
+    
     if (category == 'All') {
       _filteredRestaurants = _restaurants;
     } else {
@@ -71,6 +75,14 @@ class RestaurantProvider extends ChangeNotifier {
               r.cuisineType.toLowerCase() == category.toLowerCase() ||
               r.tags.any((t) => t.toLowerCase() == category.toLowerCase()))
           .toList();
+
+      // If it's a specific category like Drinks or Desserts, also fetch matching items
+      if (category == 'Drinks' || category == 'Desserts') {
+        final result = await _repository.searchMenuItems(category);
+        result.fold((_) {}, (items) {
+          _categoryItems = items;
+        });
+      }
     }
     notifyListeners();
   }

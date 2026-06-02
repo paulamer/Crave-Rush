@@ -31,7 +31,7 @@ class RestaurantModel extends Equatable {
   });
 
   factory RestaurantModel.fromFirestore(DocumentSnapshot doc) {
-    final data = doc.data() as Map<String, dynamic>;
+    final data = doc.data() as Map<String, dynamic>? ?? {};
     return RestaurantModel(
       id: doc.id,
       name: data['name'] as String? ?? '',
@@ -78,7 +78,7 @@ class MenuCategoryModel extends Equatable {
   });
 
   factory MenuCategoryModel.fromFirestore(DocumentSnapshot doc) {
-    final data = doc.data() as Map<String, dynamic>;
+    final data = doc.data() as Map<String, dynamic>? ?? {};
     return MenuCategoryModel(
       id: doc.id,
       name: data['name'] as String? ?? '',

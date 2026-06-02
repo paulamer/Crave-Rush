@@ -94,9 +94,19 @@ class RestaurantRepositoryImpl implements RestaurantRepository {
       final List<MenuItemModel> results = [];
 
       for (final restaurantDoc in restaurants.docs) {
-        final items = await _firestore
-            .collection('restaurants')
-            .doc(restaurantDoc.id)
+        // Fetch categories to check if the category name matches the query
+        final categoriesSnapshot = await restaurantDoc.reference
+            .collection('categories')
+            .get();
+        
+        final matchingCategoryIds = categoriesSnapshot.docs
+            .where((doc) => (doc.data()['name'] as String? ?? '')
+                .toLowerCase()
+                .contains(lower))
+            .map((doc) => doc.id)
+            .toSet();
+
+        final items = await restaurantDoc.reference
             .collection('menuItems')
             .where('isAvailable', isEqualTo: true)
             .get();
@@ -104,8 +114,12 @@ class RestaurantRepositoryImpl implements RestaurantRepository {
         for (final itemDoc in items.docs) {
           final item = MenuItemModel.fromFirestore(itemDoc,
               restaurantId: restaurantDoc.id);
+          
+          final matchesCategory = matchingCategoryIds.contains(item.categoryId);
+          
           if (item.name.toLowerCase().contains(lower) ||
-              item.description.toLowerCase().contains(lower)) {
+              item.description.toLowerCase().contains(lower) ||
+              matchesCategory) {
             results.add(item);
           }
         }
